@@ -46,6 +46,27 @@
   // קישור מתויג (למשל ?utm_source=instagram&utm_campaign=bio): שם הקמפיין נשמר עם הדף הראשון של הביקור
   var camp = /[?&]utm_campaign=([^&]+)/.exec(location.search);
   log("page_view", camp ? { campaign: decodeURIComponent(camp[1]).slice(0, 40) } : null);
+  // כניסה מקישור במייל לעסק (ironben.art/?r=<קוד>, מיגרציה 023): הקוד נמחק משורת הכתובת מיד,
+  // והכניסה נרשמת (outreach_visit) רק אחרי גלילה / מגע / מקש, כדי לא לספור סורקי קישורים של שרתי מייל
+  var rm = /[?&]r=([0-9a-f]{8})(?=&|#|$)/.exec(location.search);
+  if (rm) {
+    try { var u = new URL(location.href); u.searchParams.delete("r"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
+    if (LOG && store("ib_r", function () { return rm[1]; }) === rm[1]) {
+      var EV = ["scroll", "wheel", "touchstart", "pointerdown", "keydown"], seen = false;
+      var visit = function () {
+        if (seen) return; seen = true;
+        EV.forEach(function (t) { removeEventListener(t, visit, true); });
+        try {
+          fetch(C.SUPABASE_URL + "/rest/v1/rpc/outreach_visit", {
+            method: "POST", keepalive: true,
+            headers: { "Content-Type": "application/json", apikey: C.SUPABASE_ANON_KEY, Authorization: "Bearer " + C.SUPABASE_ANON_KEY, "Content-Profile": C.SCHEMA || "ironben" },
+            body: JSON.stringify({ p_code: rm[1] })
+          }).catch(function () {});
+        } catch (e) { /* הרישום לא עוצר את האתר */ }
+      };
+      EV.forEach(function (t) { addEventListener(t, visit, { capture: true, passive: true }); });
+    }
+  }
   // עיר / אזור משוער, פעם אחת בביקור (supabase/functions/geo). ה-IP לא נשמר
   if (LOG && store("ib_geo", function () { return "0"; }) === "0") {
     try { sessionStorage.setItem("ib_geo", "1"); } catch (e) {}
