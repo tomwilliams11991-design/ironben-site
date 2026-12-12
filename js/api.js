@@ -85,6 +85,13 @@
           if (v.data && v.data.token) { token = v.data.token; try { localStorage.setItem(TOKEN_KEY, token); } catch (e) { /* */ } }
           else return { data: { session: null }, error: v.error };
         }
+        // במחשב של תום (tools/serve.py): כניסה אוטומטית, בלי מייל
+        if (!token && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+          try {
+            var ls = await fetch("/local-session");
+            if (ls.ok) { token = (await ls.json()).token; try { localStorage.setItem(TOKEN_KEY, token); } catch (e) { /* */ } }
+          } catch (e) { /* בלי השרת המקומי: כניסה רגילה במייל */ }
+        }
         if (!token) return { data: { session: null }, error: null };
         try {
           var r = await fetch(base + "/auth/me", { headers: headers() });

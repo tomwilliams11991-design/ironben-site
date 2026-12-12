@@ -81,3 +81,6 @@ dialog::backdrop{background:rgb(0 0 0/.35)}
 dialog .d{padding:18px;display:grid;gap:10px}
 @media (max-width:860px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;border-inline-end:0;border-bottom:1px solid var(--line);padding:10px}.side .brand{margin:0 10px 0 0;width:100%}.side .who{margin:0;width:100%;grid-template-columns:1fr auto}.main{padding:16px}.split{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+
+/* מה שמסומן hidden לא מוצג, גם כשיש לו display אחר (טופס הכניסה נשאר על המסך אחרי כניסה) */
+[hidden] { display: none !important; }
