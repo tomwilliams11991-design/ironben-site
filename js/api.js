@@ -75,7 +75,7 @@
     }
 
     var auth = {
-      signInWithOtp: async function (o) { var r = await post("/auth/login", { email: o && o.email }); return { error: r.error }; },
+      signInWithOtp: async function (o) { var r = await post("/auth/login", { email: o && o.email, redirect: location.origin + location.pathname }); return { error: r.error }; },
       /** כניסה: קישור מהמייל (#login=...) הופך לאסימון שנשמר בדפדפן. אחר כך בודקים שהאסימון עדיין תקף. */
       getSession: async function () {
         var m = /[#&]login=([^&]+)/.exec(location.hash);
