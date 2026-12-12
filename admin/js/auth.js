@@ -7,7 +7,7 @@ function showLogin() {
   $("loginForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const r = await sb.auth.signInWithOtp({ email: $("lemail").value.trim().toLowerCase(), options: { emailRedirectTo: location.href.split("#")[0], shouldCreateUser: false } });
-    say($("lmsg"), r.error ? "שליחת הקישור נכשלה: " + r.error.message : "נשלח קישור כניסה למייל. פתחו אותו באותו דפדפן.", !r.error);
+    say($("lmsg"), r.error ? "שליחת הקישור נכשלה: " + r.error.message : "אם המייל ברשימת המנהלים, נשלח אליו קישור כניסה (תקף ל-15 דקות). פתחו אותו באותו דפדפן.", !r.error);
   });
 }
 
@@ -20,7 +20,7 @@ export async function signIn() {
   if (!A.sess) { showLogin(); return false; }
   A.S = (await sb.from("settings").select("*").eq("id", 1).maybeSingle()).data;
   if (!A.S) {
-    document.body.innerHTML = `<p style="padding:40px">המייל ${esc(A.sess.user.email)} לא ברשימת המנהלים. מנהל קיים מוסיף אותו בהגדרות, או דרך SQL: insert into ironben.admins(email) values ('${esc(A.sess.user.email)}');</p>`;
+    document.body.innerHTML = `<p style="padding:40px">המייל ${esc(A.sess.user.email)} לא ברשימת המנהלים. מנהל קיים מוסיף אותו בהגדרות.</p>`;
     return false;
   }
   $("app").hidden = false;

@@ -16,7 +16,7 @@ import { initMail, loadMail } from "./js/mail/index.js";
 import { initSettings, loadSettings } from "./js/settings.js";
 
 async function boot() {
-  if (!sb) { document.body.innerHTML = '<p style="padding:40px">חסרים SUPABASE_URL ו-SUPABASE_ANON_KEY בקובץ config.js.</p>'; return; }
+  if (!sb) { document.body.innerHTML = '<p style="padding:40px">חסר API_URL בקובץ config.js.</p>'; return; }
   if (!(await signIn())) return;
   initDialog();
   initLeads(); initBuilder(); initQuotes(); initProducts(); initSteel(); initMail(); initSettings();

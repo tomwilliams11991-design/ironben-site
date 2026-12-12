@@ -18,7 +18,7 @@
     window.fbq("track", "PageView");
   }
   /* ===== ספירה לבוט ===== */
-  var LOG = C.SUPABASE_URL && C.SUPABASE_ANON_KEY && !navigator.webdriver &&
+  var LOG = C.API_URL && !navigator.webdriver &&
     (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || /[?&]stats=1/.test(location.search));
   function store(k, make) { try { var v = sessionStorage.getItem(k); if (!v) { v = make(); sessionStorage.setItem(k, v); } return v; } catch (e) { return make(); } }
   var sid = store("ib_sid", function () { return (Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 24); });
@@ -36,9 +36,9 @@
   function log(name, params) {
     if (!LOG) return;
     try {
-      fetch(C.SUPABASE_URL + "/rest/v1/rpc/log_event", {
+      fetch(C.API_URL + "/rpc/log_event", {
         method: "POST", keepalive: true,
-        headers: { "Content-Type": "application/json", apikey: C.SUPABASE_ANON_KEY, Authorization: "Bearer " + C.SUPABASE_ANON_KEY, "Content-Profile": C.SCHEMA || "ironben" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ p_sid: sid, p_event: name, p_path: location.pathname, p_source: source, p_device: device, p_meta: params && Object.keys(params).length ? params : null })
       }).catch(function () {});
     } catch (e) { /* הספירה לא עוצרת את האתר */ }
@@ -57,9 +57,9 @@
         if (seen) return; seen = true;
         EV.forEach(function (t) { removeEventListener(t, visit, true); });
         try {
-          fetch(C.SUPABASE_URL + "/rest/v1/rpc/outreach_visit", {
+          fetch(C.API_URL + "/rpc/outreach_visit", {
             method: "POST", keepalive: true,
-            headers: { "Content-Type": "application/json", apikey: C.SUPABASE_ANON_KEY, Authorization: "Bearer " + C.SUPABASE_ANON_KEY, "Content-Profile": C.SCHEMA || "ironben" },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ p_code: rm[1] })
           }).catch(function () {});
         } catch (e) { /* הרישום לא עוצר את האתר */ }
@@ -67,11 +67,11 @@
       EV.forEach(function (t) { addEventListener(t, visit, { capture: true, passive: true }); });
     }
   }
-  // עיר / אזור משוער, פעם אחת בביקור (supabase/functions/geo). ה-IP לא נשמר
+  // עיר / אזור משוער, פעם אחת בביקור (לפי Cloudflare, בשרת). ה-IP לא נשמר
   if (LOG && store("ib_geo", function () { return "0"; }) === "0") {
     try { sessionStorage.setItem("ib_geo", "1"); } catch (e) {}
     setTimeout(function () {
-      fetch(C.SUPABASE_URL + "/functions/v1/ironben-geo", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", apikey: C.SUPABASE_ANON_KEY }, body: JSON.stringify({ sid: sid }) }).catch(function () {});
+      fetch(C.API_URL + "/fn/geo", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sid: sid }) }).catch(function () {});
     }, 1500);
   }
   // לחיצות על טלפון, מייל, אינסטגרם ופייסבוק (וואטסאפ נספר בנפרד, ב-js/contact.js)

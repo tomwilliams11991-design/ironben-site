@@ -9,7 +9,7 @@ export async function loadSending() {
   $("snd-warmup").value = A.S.outreach_warmup_limit; $("snd-reply").value = A.S.reply_to_email || "";
   const st = (await sb.rpc("secrets_status")).data || {};
   SECRETS.forEach((k) => { $("st-" + k).innerHTML = st[k] ? '<span class="pill ok">מוגדר</span>' : '<span class="pill warn">חסר</span>'; $("sec-" + k).value = ""; });
-  $("sec-urls").innerHTML = `כתובת ה-Webhook ל-Resend (אירועי bounce/complaint): <code>${C.SUPABASE_URL}/functions/v1/${FN("resend-webhook")}</code>`;
+  $("sec-urls").innerHTML = `כתובת ה-Webhook ל-Resend (אירועי bounce/complaint): <code>${C.API_URL}/fn/resend-webhook</code>`;
 }
 
 /** שמירה. הדלקת שליחה אמיתית נחסמת במסד עד שכל התנאים מתקיימים (ההודעה מהמסד אומרת מה חסר). */

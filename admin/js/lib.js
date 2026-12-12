@@ -1,4 +1,4 @@
-// ממשק הניהול: שכבת העזר המשותפת לכל המסכים. לקוח Supabase, מצב משותף (A), פורמטים, תוויות בעברית, דיאלוג.
+// ממשק הניהול: שכבת העזר המשותפת לכל המסכים. לקוח לשרת, מצב משותף (A), פורמטים, תוויות בעברית, דיאלוג.
 export const C = window.IRONBEN_CONFIG || {};
 export const P = window.IronPricing; // admin/pricing.js, התאום של estimate_quote בשרת
 
@@ -29,8 +29,8 @@ export const TKEYS = { consent_request: "שלב 1: בקשת הסכמה", stage2:
 /** <option> לכל ערך במפה, עם בחירה אופציונלית. */
 export const options = (map, selected) => Object.entries(map).map(([k, v]) => `<option value="${k}"${k === selected ? " selected" : ""}>${v}</option>`).join("");
 
-/** הלקוח (מפתח anon + JWT של המנהל אחרי כניסה). */
-export const sb = C.SUPABASE_URL && C.SUPABASE_ANON_KEY ? window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, { db: { schema: C.SCHEMA || "ironben" } }) : null;
+/** הלקוח לשרת (js/api.js), עם אסימון הכניסה של המנהל. */
+export const sb = C.API_URL && window.ironbenApi ? window.ironbenApi.createClient(C.API_URL) : null;
 
 /** מצב משותף: המשתמש, ההגדרות (settings שורה 1), והמוצרים. */
 export const A = { sess: null, S: null, PRODUCTS: [] };

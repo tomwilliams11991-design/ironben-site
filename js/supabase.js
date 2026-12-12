@@ -1,11 +1,11 @@
-// לקוח Supabase אחד לכל העמודים הציבוריים (מפתח anon, סכמה ironben).
+// לקוח אחד לכל העמודים הציבוריים, לשרת של IRON BEN (js/api.js). השם supabase.js נשאר כדי לא לשנות את כל הייבואים.
 // אם ההגדרות חסרות או הספרייה לא נטענה, sb הוא null והאתר ממשיך לעבוד בלי הערכה ובלי שליחה.
 export const C = window.IRONBEN_CONFIG || {};
 
 export const sb = (() => {
   try {
-    if (!C.SUPABASE_URL || !C.SUPABASE_ANON_KEY || !window.supabase) return null;
-    return window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, { db: { schema: C.SCHEMA || "ironben" } });
+    if (!C.API_URL || !window.ironbenApi) return null;
+    return window.ironbenApi.createClient(C.API_URL);
   } catch { return null; }
 })();
 
