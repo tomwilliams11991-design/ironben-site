@@ -1,7 +1,7 @@
 // שלב 1: מה בונים. טוען את המוצרים ומציג כרטיסי בחירה.
-import { $, $$, pic } from "../util.js";
-import { rpc } from "../supabase.js";
-import { state } from "./state.js";
+import { $, $$, pic } from "../util.js?v=2e0650c";
+import { rpc } from "../supabase.js?v=2e0650c";
+import { state } from "./state.js?v=2e0650c";
 
 /** המוצרים הגלויים: מהשרת (public_products), ואם אין חיבור, מ-products.json. נטען פעם אחת. */
 let productsOnce = null;
