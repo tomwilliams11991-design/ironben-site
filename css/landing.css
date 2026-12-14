@@ -1,0 +1,83 @@
+/* עמוד מכירה (ספריות): תמונה גדולה בראש, הבטחה אחת, וואטסאפ בכל מקום. נבנה ב-tools/seo/build_pages.py (landing).
+   אותם טוקנים כמו בשאר האתר: קיר האבן, ירוק-פחם, פליז מוברש. */
+.lp{padding-top:var(--nav)}
+.lp h2{font-size:clamp(28px,4vw,46px);font-weight:900;margin:0 0 22px}
+.lp section{max-width:1180px;margin:0 auto;padding:72px var(--gutter)}
+
+/* ראש העמוד: התמונה ממלאת, והטקסט על שכבה כהה */
+.lp-hero{position:relative;max-width:none!important;padding:0!important;min-height:min(86svh,820px);display:grid;align-items:end;overflow:hidden;color:#fff}
+.lp-hero-img,.lp-hero-img picture,.lp-hero-img img{position:absolute;inset:0;width:100%;height:100%}
+.lp-hero-img img{object-fit:cover;object-position:50% 35%}
+.lp-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(var(--shade)/.05) 25%,rgb(var(--shade)/.55) 60%,rgb(var(--shade)/.9))}
+.lp-hero-text{position:relative;z-index:1;max-width:1180px;width:100%;margin:0 auto;padding:0 var(--gutter) clamp(36px,7vw,80px)}
+.lp-kicker{display:inline-block;margin:0 0 14px;padding:6px 14px;border-radius:999px;background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.35);font-size:15px;font-weight:600;backdrop-filter:blur(4px)}
+.lp-hero h1{font-size:clamp(44px,8vw,96px);color:#fff;text-shadow:0 2px 24px rgb(0 0 0/.35);max-width:12ch}
+.lp-sub{font-size:clamp(18px,2.2vw,23px);font-weight:500;line-height:1.55;max-width:34ch;margin:18px 0 26px;text-shadow:0 1px 12px rgb(0 0 0/.4)}
+.lp-actions{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.lp-wa.btn{height:60px;padding:0 30px;font-size:18px}
+.lp-note{margin:0;font-size:14px;font-weight:500;opacity:.85}
+
+/* פס האמון */
+.lp-trust{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);background:rgb(var(--shade));color:#fff}
+.lp-trust li{padding:22px 20px;display:grid;gap:4px;border-inline-start:1px solid rgb(255 255 255/.12);text-align:center}
+.lp-trust li:first-child{border:0}
+.lp-trust b{font-size:18px;font-weight:800;color:#e2c48c}
+.lp-trust span{font-size:15px;opacity:.85}
+
+/* "אין לה תאומה": טקסט מול שתי תמונות */
+.lp-unique{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,64px);align-items:center}
+.lp-unique-text p{font-size:19px;font-weight:500;line-height:1.75;margin:0 0 14px}
+.lp-pair{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:end}
+.lp-pair img{width:100%;height:auto;border-radius:8px;box-shadow:0 22px 40px -24px rgb(40 30 15/.6);display:block}
+.lp-pair picture:last-child img{aspect-ratio:3/4;object-fit:cover}
+
+/* סוגי הספריות */
+.lp-kinds{padding-top:24px!important}
+.lp-kind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.lp-kind{background:rgb(250 247 241/.95);border-radius:8px;overflow:hidden;box-shadow:0 18px 34px -24px rgb(40 30 15/.55)}
+.lp-kind img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.lp-kind h3{font-size:21px;font-weight:800;margin:16px 18px 6px}
+.lp-kind p{margin:0 18px 20px;font-size:16px;font-weight:500;line-height:1.6;color:var(--muted)}
+
+/* הגלריה */
+.lp-shots{columns:3 260px;column-gap:14px}
+.lp-shot{display:block;break-inside:avoid;margin:0 0 14px;position:relative;border-radius:8px;overflow:hidden;color:#fff;text-decoration:none;box-shadow:0 16px 30px -22px rgb(40 30 15/.6)}
+.lp-shot img{width:100%;height:auto;display:block;transition:transform .5s var(--ease)}
+.lp-shot span{position:absolute;inset:auto 0 0;padding:28px 14px 12px;font-size:15px;font-weight:600;background:linear-gradient(transparent,rgb(var(--shade)/.85))}
+@media (hover:hover){.lp-shot:hover img{transform:scale(1.03)}}
+
+/* איך זה עובד */
+.lp-how{text-align:center}
+.lp-steps{list-style:none;counter-reset:s;margin:0 auto 28px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:980px}
+.lp-steps li{counter-increment:s;padding:28px 22px;border-radius:8px;background:rgb(250 247 241/.95);display:grid;gap:6px;box-shadow:0 18px 34px -26px rgb(40 30 15/.5)}
+.lp-steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;margin:0 auto 6px;border-radius:50%;background:var(--brass);color:var(--brass-ink);font-weight:900;font-size:20px}
+.lp-steps b{font-size:20px;font-weight:800}
+.lp-steps span{font-size:16px;font-weight:500;color:var(--muted)}
+.lp-mats{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.lp-mats li{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgb(255 255 255/.5);font-size:15px;font-weight:600}
+
+/* סיום */
+.lp-final{max-width:none!important;margin-top:24px!important;background:rgb(var(--shade));color:#fff;text-align:center}
+.lp-final h2{color:#fff}
+.lp-final > p{font-size:19px;margin:0 auto 24px;max-width:40ch;opacity:.9}
+.lp-final .lp-actions{align-items:center}
+.lp-phone{margin:18px 0 0;font-size:16px;opacity:.85}.lp-phone a{color:#e2c48c}
+
+.lp-more{max-width:1180px;margin:0 auto;padding:40px var(--gutter) 0}
+
+/* וואטסאפ צמוד לתחתית בטלפון */
+.lp-sticky{display:none}
+@media (max-width:820px){
+  .lp section{padding:52px var(--gutter)}
+  .lp-trust{grid-template-columns:repeat(2,1fr)}
+  .lp-trust li:nth-child(3){border:0}
+  .lp-trust li{border-top:1px solid rgb(255 255 255/.12)}
+  .lp-unique{grid-template-columns:1fr}
+  .lp-kind-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .lp-kind h3{font-size:18px;margin:12px 12px 4px}.lp-kind p{margin:0 12px 14px;font-size:14px}
+  .lp-shots{columns:2;column-gap:10px}.lp-shot{margin-bottom:10px}.lp-shot span{font-size:13px;padding:22px 10px 8px}
+  .lp-steps{grid-template-columns:1fr}
+  .lp-sticky{display:grid;place-items:center;position:fixed;inset:auto 12px 12px;z-index:40;padding:12px 16px;border-radius:999px;background:var(--brass);color:var(--brass-ink);font-weight:700;font-size:16px;text-decoration:none;text-align:center;box-shadow:0 10px 24px -8px rgb(0 0 0/.55)}
+  .lp-sticky small{font-size:12px;font-weight:500}
+  .lp{padding-bottom:84px}
+}
