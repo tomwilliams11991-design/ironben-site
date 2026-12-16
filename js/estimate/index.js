@@ -1,14 +1,14 @@
 // שולחן העבודה: ההצעה הראשונית בארבעה שלבים. כאן רק החיווט בין החלקים:
 // products (שלב 1) → fields + photo + measure (שלב 2) → steps/photos (שלב 3) → submit (שלב 4). ar: התמונה בחדר דרך הטלפון.
-import { $ } from "../util.js";
-import { state, resetState } from "./state.js";
-import { loadProducts, renderPicks } from "./products.js";
-import { renderFields, bindFields } from "./fields.js";
-import { initMeasure, resetMeasure } from "./measure.js";
-import { showProduct, updateDims } from "./photo.js";
-import { goStep, initStepNav, initPhotos } from "./steps.js";
-import { initAR } from "./ar.js";
-import { initSubmit } from "./submit.js";
+import { $ } from "../util.js?v=b3e14f7";
+import { state, resetState } from "./state.js?v=b3e14f7";
+import { loadProducts, renderPicks } from "./products.js?v=b3e14f7";
+import { renderFields, bindFields } from "./fields.js?v=b3e14f7";
+import { initMeasure, resetMeasure } from "./measure.js?v=b3e14f7";
+import { showProduct, updateDims } from "./photo.js?v=b3e14f7";
+import { goStep, initStepNav, initPhotos } from "./steps.js?v=b3e14f7";
+import { initAR } from "./ar.js?v=b3e14f7";
+import { initSubmit } from "./submit.js?v=b3e14f7";
 
 /** כל שינוי בקלטים: קווי המידה על התמונה. */
 function onInputsChanged() { updateDims(); }

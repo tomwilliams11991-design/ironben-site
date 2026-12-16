@@ -1,6 +1,6 @@
 // ניווט בין ארבעת שלבי הטופס, והעלאת תמונות בשלב 3.
-import { $, $$, track, scrollTo } from "../util.js";
-import { state } from "./state.js";
+import { $, $$, track, scrollTo } from "../util.js?v=b3e14f7";
+import { state } from "./state.js?v=b3e14f7";
 
 const MAX_FILES = 5, MAX_SIZE = 8 * 1024 * 1024;
 
