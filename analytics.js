@@ -1,18 +1,27 @@
-// IRON BEN: מדידה. Google Analytics 4 ו-Meta Pixel נטענים רק אם יש מזהה ב-config.js.
+// IRON BEN: מדידה. Google Analytics 4, Google Ads ו-Meta Pixel נטענים רק אם יש מזהה ב-config.js, ולא ב-localhost.
+// Google Ads: המרה "איש קשר" נשלחת בלחיצה על וואטסאפ / טלפון / מייל ובשליחת טופס. Google שומר קוקיז (מפורט ב-privacy.html).
 // window.track(name, params) שולח אירוע לשניהם: page_view אוטומטי, ואירועים מהאתר (gate_opened, door_open, estimate_shown, lead_submitted, contact_click).
 // בנוסף: ספירה שלנו לסיכום היומי בטלגרם (ironben.log_event). אנונימית: מזהה אקראי לביקור (sessionStorage), מקור, טלפון/מחשב.
-// בלי IP, בלי שם ובלי קוקיז. לא נספר: דפדפן אוטומטי (בדיקות, רובוטים) ו-localhost (אלא אם ?stats=1).
+// הספירה שלנו: בלי IP, בלי שם ובלי קוקיז. לא נספר: דפדפן אוטומטי (בדיקות, רובוטים) ו-localhost (אלא אם ?stats=1).
 (function () {
   var C = window.IRONBEN_CONFIG || {};
   var META = { lead_submitted: "Lead", estimate_shown: "ViewContent", contact_click: "Contact" };
-  if (C.GA_ID) {
-    var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(C.GA_ID); document.head.appendChild(s);
+  var REAL = !navigator.webdriver && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var GTAG = REAL && (C.GA_ID || C.ADS_ID);
+  if (GTAG) {
+    var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GTAG); document.head.appendChild(s);
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
-    window.gtag("config", C.GA_ID, { anonymize_ip: true, page_title: document.title, page_location: location.href });
+    if (C.GA_ID) window.gtag("config", C.GA_ID, { anonymize_ip: true, page_title: document.title, page_location: location.href });
+    if (C.ADS_ID) window.gtag("config", C.ADS_ID);
   }
-  if (C.META_PIXEL_ID) {
+  /** המרה ב-Google Ads: פנייה (וואטסאפ / טלפון / מייל) או טופס. Google סופר אחת לכל קליק על מודעה. */
+  function adsConversion() {
+    try { if (window.gtag && C.ADS_ID && C.ADS_CONVERSION) window.gtag("event", "conversion", { send_to: C.ADS_CONVERSION }); } catch (e) { /* */ }
+  }
+  var CONTACT = { whatsapp: 1, phone: 1, email: 1 };
+  if (REAL && C.META_PIXEL_ID) {
     !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
     window.fbq("init", C.META_PIXEL_ID);
     window.fbq("track", "PageView");
@@ -79,11 +88,13 @@
     var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
     var h = a.getAttribute("href"), ch = /^tel:/.test(h) ? "phone" : /^mailto:/.test(h) ? "email" : /instagram\.com/.test(h) ? "instagram" : /facebook\.com/.test(h) ? "facebook" : /wa\.me|whatsapp/.test(h) && !a.classList.contains("js-wa") && !a.closest(".fab") ? "whatsapp" : "";
     if (ch) log("contact_click", ch === "whatsapp" ? { channel: ch, where: "page" } : { channel: ch });
+    if (CONTACT[ch]) adsConversion();
   }, true);
 
   window.track = function (name, params) {
     params = params || {};
     log(name, params);
+    if (name === "lead_submitted" || (name === "contact_click" && CONTACT[params.channel])) adsConversion();
     try {
       if (window.gtag && C.GA_ID) window.gtag("event", name, params);
       if (window.fbq && C.META_PIXEL_ID) { if (META[name]) window.fbq("track", META[name], params); else window.fbq("trackCustom", name, params); }

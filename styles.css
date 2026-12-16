@@ -14,3 +14,6 @@
 @import url("css/fab.css");
 @import url("css/a11y.css");
 @import url("css/motion.css");
+
+/* הערה קטנה מתחת לטופס (פרטיות) */
+.fine{margin:6px 0 0;font-size:13px;color:var(--muted)}.fine a{color:inherit;text-decoration:underline}
