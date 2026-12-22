@@ -91,6 +91,22 @@
     if (CONTACT[ch]) adsConversion();
   }, true);
 
+  // כמה רחוק גוללים (25/50/75/100%) וכמה זמן נשארים בדף, כדי לדעת אם מי שמגיע מפרסומת קורא את הדף או יוצא מיד.
+  // לכל היותר 5 אירועים לדף: 4 של גלילה, ואחד ביציאה (גם כשעוברים לוואטסאפ ולשונית אחרת).
+  if (LOG) {
+    var t0 = Date.now(), depth = 0, marks = [25, 50, 75, 100], left = false;
+    var onScroll = function () {
+      var h = document.documentElement.scrollHeight - innerHeight;
+      var d = h > 0 ? Math.round(scrollY / h * 100) : 100;
+      while (marks.length && d >= marks[0]) { depth = marks.shift(); log("scroll", { depth: depth }); }
+      if (!marks.length) removeEventListener("scroll", onScroll);
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    var leave = function () { if (left) return; left = true; log("leave", { sec: Math.round((Date.now() - t0) / 1000), depth: depth }); };
+    addEventListener("pagehide", leave);
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") leave(); });
+  }
+
   window.track = function (name, params) {
     params = params || {};
     log(name, params);
