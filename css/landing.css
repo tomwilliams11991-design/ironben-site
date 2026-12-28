@@ -34,6 +34,11 @@
 .lp-pair img{width:100%;height:auto;border-radius:8px;box-shadow:0 22px 40px -24px rgb(40 30 15/.6);display:block}
 .lp-pair picture:last-child img{aspect-ratio:3/4;object-fit:cover}
 
+/* סרטון קצר (אופציונלי): טקסט מול סרטון לאורך */
+.lp-video{display:grid;grid-template-columns:1fr auto;gap:clamp(28px,5vw,64px);align-items:center}
+.lp-video-text p{font-size:19px;font-weight:500;line-height:1.75;margin:0 0 14px;max-width:46ch}
+.lp-video video{width:min(340px,80vw);aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#141a18;display:block;box-shadow:0 22px 40px -24px rgb(40 30 15/.6)}
+
 /* סוגי הספריות */
 .lp-kinds{padding-top:24px!important}
 .lp-kind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -88,6 +93,7 @@
   .lp-trust li:nth-child(3){border:0}
   .lp-trust li{border-top:1px solid rgb(255 255 255/.12)}
   .lp-unique{grid-template-columns:1fr}
+  .lp-video{grid-template-columns:1fr;justify-items:center}.lp-video-text{justify-self:stretch}
   .lp-kind-grid{grid-template-columns:repeat(2,1fr);gap:12px}
   .lp-kind h3{font-size:18px;margin:12px 12px 4px}.lp-kind p{margin:0 12px 14px;font-size:14px}
   .lp-shots{columns:2;column-gap:10px}.lp-shot{margin-bottom:10px}.lp-shot span{font-size:13px;padding:22px 10px 8px}
