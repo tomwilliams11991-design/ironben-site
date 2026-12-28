@@ -20,12 +20,9 @@
 .lp-wa.btn{height:60px;padding:0 30px;font-size:18px}
 .lp-note{margin:0;font-size:14px;font-weight:500;opacity:.85}
 
-/* פס האמון */
-.lp-trust{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);background:rgb(var(--shade));color:#fff}
-.lp-trust li{padding:22px 20px;display:grid;gap:4px;border-inline-start:1px solid rgb(255 255 255/.12);text-align:center}
-.lp-trust li:first-child{border:0}
-.lp-trust b{font-size:18px;font-weight:800;color:#e2c48c}
-.lp-trust span{font-size:15px;opacity:.85}
+/* משפט אחד בקול של הסדנה, מתחת לתמונה (במקום פס של ארבע משבצות) */
+.lp-word{padding-top:clamp(40px,6vw,72px)!important;padding-bottom:0!important}
+.lp-word p{margin:0;max-width:27em;font-size:clamp(21px,2.5vw,31px);font-weight:700;line-height:1.5;text-wrap:pretty}
 
 /* "אין לה תאומה": טקסט מול שתי תמונות */
 .lp-unique{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,64px);align-items:center}
@@ -89,9 +86,6 @@
 .lp-sticky{display:none}
 @media (max-width:820px){
   .lp section{padding:52px var(--gutter)}
-  .lp-trust{grid-template-columns:repeat(2,1fr)}
-  .lp-trust li:nth-child(3){border:0}
-  .lp-trust li{border-top:1px solid rgb(255 255 255/.12)}
   .lp-unique{grid-template-columns:1fr}
   .lp-video{grid-template-columns:1fr;justify-items:center}.lp-video-text{justify-self:stretch}
   .lp-kind-grid{grid-template-columns:repeat(2,1fr);gap:12px}
