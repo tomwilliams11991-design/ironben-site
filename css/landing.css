@@ -97,3 +97,6 @@
   .lp-sticky.show{opacity:1;transform:none;pointer-events:auto}
   .lp-sticky:active{transform:scale(.95)}
 }
+
+/* הסבר לכוכבית של "הצעת מחיר תוך 24 שעות", באותיות קטנות בתחתית הדף */
+.page-foot .foot-fine{font-size:12px;line-height:1.6;opacity:.75;margin-top:14px}
