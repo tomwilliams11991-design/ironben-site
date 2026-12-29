@@ -31,7 +31,7 @@ export async function initEstimate() {
   $("#restart").addEventListener("click", () => { $("#estForm").reset(); resetState(); resetMeasure(); $("#thumbs").innerHTML = ""; $("#inspoThumbs").innerHTML = ""; goStep(1); });
   state.products = await loadProducts();
   renderPicks(onProductPicked);
-  // הגעה מכפתור "הצעה ראשונית בדקה" בעמוד מכירה (./?est=<slug>#bench): הדפדפן כבר גולל לשולחן העבודה, וכאן המוצר נבחר
+  // הגעה מכפתור "הערכה ראשונית בדקה" בעמוד מכירה (./?est=<slug>#bench): הדפדפן כבר גולל לשולחן העבודה, וכאן המוצר נבחר
   const m = /[?&]est=([a-z_]+)/.exec(location.search);
   const b = m && $(`.pick[data-slug='${m[1]}']`);
   if (b) b.click();
