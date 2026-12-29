@@ -1,11 +1,300 @@
 /* IRON BEN: גיליון הסגנון של עמודי המכירה (ספריות, מדרגות, שערים, פרגולות, רהיטים, עסקים).
    רק מה שהעמודים האלה צריכים, בלי הסגנון של דף הבית (שער, מגירות, שולחן העבודה), כדי שייטענו מהר בטלפון.
    בהעלאה לאוויר tools/deploy/bundle-css.mjs מאחד את כל הקבצים האלה לקובץ אחד. */
-@import url("fonts.css");
-@import url("css/tokens.css");
-@import url("css/base.css");
-@import url("css/header.css");
-@import url("css/a11y.css");
-@import url("css/motion.css");
-@import url("css/page.css");
-@import url("css/landing.css");
+/* fonts.css */
+/* פונטים מאוחסנים מקומית (OFL). Rubik: משפחה אחת לכותרות (900/700) ולגוף (300/400/500), כמו Poppins/Almoni באתרי הסטודיו. */
+/* Rubik הוא גופן משתנה: קובץ אחד לעברית וקובץ אחד ללטינית מכילים את כל המשקלים (300 עד 900). כל המשקלים כאן מצביעים על אותו קובץ,
+   כדי שהדפדפן יוריד אותו פעם אחת. (עד 29.12.2026 אותו קובץ נשמר בחמישה שמות, והטלפון הוריד אותו חמש פעמים.)
+   הקובץ הלטיני מקוצץ לתווים שבשימוש: tools/fonts/subset.py */
+@font-face{font-family:'Rubik';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/rubik-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/rubik-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/rubik-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/rubik-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/rubik-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/rubik-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/rubik-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/rubik-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/rubik-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/rubik-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Karantina';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/karantina-400-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
+@font-face{font-family:'Karantina';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/karantina-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Karantina';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/karantina-700-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
+@font-face{font-family:'Karantina';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/karantina-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* css/tokens.css */
+/* טוקנים: צבעים, גופנים, מרווחים, ומשתני התנועה. כל שאר הקבצים משתמשים רק במשתנים האלה.
+   פלטה "קיר הסדנה": אחרי השער ממשיכים בתוך אותה סדנה: הרקע הוא קיר האבן המסויד מצילום הסדנה (img/wall, נוצר מהקיר שבתמונה), טקסט ירוק-פחם, ומבטא אחד:
+   פליז מוברש (כמו הלוחיות והמסמרות בשער). האש (גחלים וזוהר בכבשן) נשארת כתומה, כי היא אש ולא טקסט.
+   --shade נשאר כהה: השכבות והתוויות שמעל צילום הסדנה. */
+:root{
+  --bg:#cfc6ba;--bg-2:#bfb5a8;           /* צבע קיר האבן (כשהתמונה עוד לא נטענה, ולכותרת), ואבן כהה יותר לחצר (הפוטר) */
+  --ink:#121816;--muted:#2b3230;--line:rgb(29 36 34/.17);
+  --shade:11 27 26;                      /* ירוק-פחם כ-RGB, לשכבות ולתוויות מעל צילום הסדנה: rgb(var(--shade)/.8) */
+  --ember:#a8823f;--accent-word:#74531f; /* המבטא (פליז) לקווי פוקוס וסימון, וגוון כהה שלו לטקסט על בהיר. השם --ember נשאר מההיסטוריה */
+  /* קיר הסדנה: אבן מסוידת, אריח שחוזר (תמונה משוקפת, בלי תפרים), ומעליו שכבת סיד שמרגיעה אותו כדי שהטקסט ייקרא */
+  --plaster:linear-gradient(rgb(210 202 190/.7),rgb(210 202 190/.7)),
+    image-set(url("img/wall/stone.avif") type("image/avif"),url("img/wall/stone.webp") type("image/webp"),url("img/wall/stone.jpg") type("image/jpeg")) 50% 0/1200px auto;
+  --accent-paper:#8a6630;                /* פליז כהה, לקריאות על נייר השרטוט הבהיר */
+  --brass:linear-gradient(160deg,#e2c48c,#b8925a 42%,#8d6a36);              /* משטח פליז מוברש: כפתורים ולוחיות */
+  --brass-hi:linear-gradient(160deg,#f0d7a4,#c9a46a 42%,#9a7640);           /* אותו פליז במעבר עכבר */
+  --brass-ink:#2a1d0e;                   /* טקסט חרוט על פליז */
+  --fire:#e07a32;                        /* אש אמיתית בלבד: גחלים וזוהר הכבשן */
+  --surface:rgb(255 255 255/.55);--surface-2:rgb(29 36 34/.06);       /* משטחים על הקיר (דף ההצעה, ההסרה) */
+  --ok:#2f7a4a;--err:#b9402e;                                           /* סטטוסים */
+  --paper:#fbf8f2;--paper-2:#efe9de;--paper-ink:#1d1b18;--paper-muted:#6b665d;--paper-line:#dcd3c3;
+  --display:Rubik,system-ui,sans-serif;--body:Rubik,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --gutter:max(20px,env(safe-area-inset-left,0px));--gutter-r:max(20px,env(safe-area-inset-right,0px));
+  --r:4px;--nav:68px;--way:0px;       /* --way: גובה פס המפה בטלפון (css/wayfinder.css) */
+  /* רוחב תמונת השער כשהיא מכסה את המסך (3856/2160). lvh ולא dvh: לא משתנה כשסרגל הכתובת בטלפון זז */
+  --gw:max(100vw,calc(100vh * 1.7852));
+  --gw:max(100vw,calc(100lvh * 1.7852));
+  color-scheme:light;
+}
+@media (max-width:820px){:root{--way:30px;
+  --plaster:linear-gradient(rgb(210 202 190/.7),rgb(210 202 190/.7)),
+    image-set(url("img/wall/stone.avif") type("image/avif"),url("img/wall/stone.webp") type("image/webp"),url("img/wall/stone.jpg") type("image/jpeg")) 50% 0/760px auto}}
+/* css/base.css */
+/* בסיס: איפוס, טיפוגרפיה, מיכל, קישור דילוג, כפתורים. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;caret-color:var(--ember);accent-color:var(--ember)}
+body{margin:0;background:var(--plaster),var(--bg);color:var(--ink);font-family:var(--body);font-weight:400;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:clip}
+[hidden]{display:none!important} /* hidden מנצח גם display:grid/flex של רכיבים (למשל שורת "עץ" במוצר בלי עץ) */
+img{max-width:100%;display:block;height:auto}
+a{color:inherit;text-underline-offset:3px}
+::selection{background:var(--ember);color:var(--brass-ink)}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--display);font-weight:900;line-height:1.02;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,68px)}
+h2 small{display:block;font-size:.5em;font-weight:500;letter-spacing:-.01em;color:var(--muted);margin-top:.25em}
+h3{font-size:clamp(24px,2.8vw,36px);font-weight:700}
+p{margin:0}
+.sub{color:var(--muted);max-width:52ch;margin-top:16px;font-size:18px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--gutter-r) var(--gutter)}
+section{scroll-margin-top:calc(var(--nav) + var(--way))}
+strong,b{font-weight:600}
+/* טקסט שיושב ישר על קיר האבן: הילה רכה בצבע הסיד מפרידה אותו מהמרקם של האבנים */
+.works-head,.about-text{text-shadow:0 0 2px rgb(224 217 205/.95),0 0 12px rgb(224 217 205/.9)}
+.skip{position:absolute;top:-60px;inset-inline-start:12px;z-index:40;background:var(--ember);color:var(--brass-ink);padding:10px 16px;border-radius:999px;font-weight:500;text-decoration:none;transition:top .15s var(--ease)}
+.skip:focus{top:12px}
+.fine{font-size:13px;color:var(--muted);line-height:1.5}
+
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 24px;border-radius:999px;font:500 16px/1 var(--body);text-decoration:none;cursor:pointer;white-space:nowrap;border:1px solid rgb(29 36 34/.3);background:transparent;color:var(--ink);transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .16s var(--ease);will-change:transform}
+.btn.primary{background:var(--brass);border-color:rgb(60 40 15/.6);color:var(--brass-ink);font-weight:600;text-shadow:0 1px 0 rgb(255 240 210/.45);box-shadow:inset 0 1px 0 rgb(255 240 205/.6),inset 0 -1px 0 rgb(60 40 15/.4),0 6px 14px -6px rgb(0 0 0/.6)} /* כפתור פליז מוברש */
+.btn.light{border-color:rgb(255 255 255/.6);color:#fff} /* על צילום הסדנה */
+.btn.ghost{border-color:transparent;color:var(--muted)}
+.btn.small{height:42px;padding:0 18px;font-size:15px}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.loading{color:transparent;position:relative}.btn.loading::after{color:var(--ink)}
+.btn.loading::after{content:"";position:absolute;width:14px;height:14px;border:2px solid currentColor;border-inline-end-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (hover:hover) and (pointer:fine){
+  .btn.primary:hover{background:var(--brass-hi);border-color:rgb(60 40 15/.6)}
+  .btn:not(.primary):hover{background:rgb(29 36 34/.06)}
+  .btn.light:hover{background:#fff;color:#1d1b18}
+}
+/* css/header.css */
+/* ניווט עליון: שקוף ולבן מעל השער, בהיר אחרי השער. */
+.top{position:fixed;top:0;left:0;right:0;z-index:20;height:var(--nav);color:#fff;transition:background-color .3s var(--ease),border-color .3s var(--ease)}
+.top.solid{background:rgb(var(--shade));border-bottom:1px solid var(--line)} /* בלי backdrop-filter: טשטוש מעל סצנה זזה כבד מאוד בטלפון */
+.top .btn.primary{background:transparent;border-color:rgb(255 255 255/.45);color:#fff} /* בכותרת: קו בלבד, המבטא שמור לכפתור בכניסה */
+@media (hover:hover) and (pointer:fine){.top .btn.primary:hover{background:rgb(255 255 255/.12);border-color:rgb(255 255 255/.45)}}
+.top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:19px;letter-spacing:-.02em}
+.mark img{height:56px;width:auto;display:block}
+.nav{display:flex;gap:26px;font-size:15px;font-weight:400}
+.nav a{text-decoration:none;color:rgb(255 255 255/.75);transition:color .2s var(--ease)}
+.nav a:hover{color:#fff}
+@media (max-width:980px){.nav{display:none}.mark span{display:none}}
+/* אחרי השער (html.lit, js/gate.js): כותרת בהירה כמו הקיר, טקסט כהה */
+html.lit .top.solid{background:var(--bg);color:var(--ink);border-bottom-color:var(--line);box-shadow:0 6px 20px -14px rgb(29 36 34/.35)}
+html.lit .top .btn:not(.primary){border-color:rgb(29 36 34/.3);color:var(--ink)}
+html.lit .top .nav a{color:var(--muted)}html.lit .top .nav a:hover{color:var(--ink)}
+html.lit .top .btn.primary{border-color:rgb(29 36 34/.35);color:var(--ink);box-shadow:none;text-shadow:none}
+@media (hover:hover) and (pointer:fine){html.lit .top .btn.primary:hover{background:rgb(29 36 34/.06);border-color:rgb(29 36 34/.35)}}
+/* css/a11y.css */
+/* תפריט הנגישות (js/../a11y.js) ומצבי הנגישות כמחלקות על html. */
+.a11y{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));inset-inline-end:16px;z-index:26}
+/* הכפתור: דיסקית ברזל עם שפת פליז וסמל בפליז מלוטש, כמו כפתור הוואטסאפ (site/brand/a11y-metal-*.png, tools/images/badge.py) */
+.a11y-btn{width:56px;height:56px;padding:0;border:0;border-radius:50%;background:none;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.a11y-btn img{width:100%;height:100%;display:block;transition:transform .2s var(--ease);filter:drop-shadow(0 8px 14px rgb(0 0 0/.45))}
+.a11y-btn:active img{transform:scale(.94)}
+.a11y-btn:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.a11y-btn:hover img{transform:translateY(-2px) rotate(8deg)}}
+.a11y-panel{position:absolute;bottom:68px;inset-inline-end:0;width:min(300px,calc(100vw - 32px));background:var(--paper);color:var(--paper-ink);border-radius:8px;padding:14px;box-shadow:0 30px 60px -20px rgb(0 0 0/.8);font-size:15px}
+.a11y-panel[hidden]{display:none}
+.a11y-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:17px}
+.a11y-close{border:0;background:none;font-size:18px;cursor:pointer;color:var(--paper-ink);width:36px;height:36px;border-radius:50%}
+.a11y-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.a11y-opts button{font:500 14px var(--body);padding:10px 8px;border-radius:6px;border:1px solid var(--paper-line);background:#fff;color:var(--paper-ink);cursor:pointer;min-height:44px}
+.a11y-opts button[aria-pressed="true"]{background:var(--paper-ink);color:#fff;border-color:var(--paper-ink)}
+.a11y-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px}
+.a11y-foot button{border:0;background:none;color:var(--paper-muted);cursor:pointer;font:inherit;padding:8px 0;text-decoration:underline}
+.a11y-foot a{color:var(--paper-ink)}
+@media (max-width:820px){.a11y{bottom:calc(84px + env(safe-area-inset-bottom,0px));transition:bottom .2s var(--ease)}.a11y-btn{transition:width .2s var(--ease),height .2s var(--ease)}
+  /* בטופס המידות (js/fab-dodge.js): הוואטסאפ מוסתר, אז כפתור הנגישות יורד לפינה וקטן, כדי לא להסתיר סליידרים */
+  html.form-on .a11y{bottom:calc(10px + env(safe-area-inset-bottom,0px))}html.form-on .a11y-btn{width:40px;height:40px}}
+/* מצבי הנגישות (מחלקות על html) */
+/* הגדלת טקסט: zoom מגדיל גם את הכותרות, הכפתורים והשדות שמוגדרים ב-px */
+html.a11y-big{zoom:1.15}html.a11y-bigger{zoom:1.35}
+html.a11y-font body,html.a11y-font .btn,html.a11y-font button,html.a11y-font input,html.a11y-font select,html.a11y-font textarea,html.a11y-font h1,html.a11y-font h2,html.a11y-font h3,html.a11y-font legend{font-family:Arial,Helvetica,sans-serif!important;letter-spacing:0!important}
+html.a11y-spacing body{line-height:1.9;letter-spacing:.03em;word-spacing:.12em}
+html.a11y-links a,html.a11y-links .nav a{text-decoration:underline!important;background:rgb(201 164 106/.25);outline:1px solid var(--ember)}
+html.a11y-links .btn{outline:2px solid currentColor;outline-offset:2px}
+html.a11y-contrast{--bg:#fff;--bg-2:#fff;--plaster:linear-gradient(#fff,#fff);--ink:#000;--muted:#111;--line:#555;--ember:#7a4d00;--paper:#fff;--paper-2:#f2f2f2;--paper-ink:#000;--paper-muted:#222;--paper-line:#555}
+html.a11y-contrast body{background:#fff}
+html.a11y-contrast .bench{--wash:linear-gradient(rgb(255 255 255/.9),rgb(255 255 255/.9))}
+html.a11y-contrast .inside::after,html.a11y-contrast .dim{background:rgb(0 0 0/.75)}
+html.a11y-contrast .hero h1,html.a11y-contrast .lede,html.a11y-contrast .where{text-shadow:0 0 4px #000,0 0 12px #000}
+html.a11y-contrast .btn.primary{background:#ffb27a;border-color:#ffb27a;color:#000}
+html.a11y-contrast .sheet .btn.primary{background:#000;color:#fff}
+html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'><path d='M4 2l16 10-7 1-3 7z' fill='%23000' stroke='%23fff' stroke-width='1.5'/></svg>") 4 2,auto!important}
+html.a11y-still *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.a11y-still .gate{height:auto}html.a11y-still .stage{position:relative}html.a11y-still .doors3d,html.a11y-still .embers,html.a11y-still .hint{display:none}
+html.a11y-still .stage .hero,html.a11y-still .stage .spots{pointer-events:auto}
+/* css/motion.css */
+/* תנועה מופחתת והדפסה. */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .embers{display:none} /* השער עצמו נשאר: הוא זז רק עם הגלילה של הגולש (עצירה מלאה: תפריט הנגישות, html.a11y-still) */
+  .spots i::after{animation:none}
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.15s!important}
+}
+@media print{.top,.fab,.est-model,.embers,.doors3d,.shop-bg{display:none}body{background:#fff;color:#000}}
+/* css/page.css */
+/* דפי התוכן (נבנים ב-tools/seo/build_pages.py): דף לכל סוג עבודה.
+   אותו קיר אבן ברקע, והטקסט על לוח בהיר עם פס פליז (כמו הסיפור של בן), כדי שייקרא בבירור. */
+.page{max-width:980px;margin:0 auto;padding:calc(var(--nav) + 28px) var(--gutter) 64px}
+.crumbs{font-size:15px;font-weight:500;margin-bottom:16px;text-shadow:0 0 10px rgb(224 217 205/.9)}
+.crumbs a{color:var(--ink)}
+.sheet-page{padding:40px 44px 34px;border-radius:6px;background:rgb(250 247 241/.95);border-top:4px solid #b8925a;box-shadow:0 24px 44px -26px rgb(60 45 25/.5),0 0 0 1px rgb(60 45 25/.08)}
+.sheet-page h1{font-size:clamp(34px,5vw,56px);margin-bottom:18px}
+.sheet-page h2{font-size:clamp(22px,2.6vw,28px);font-weight:800;margin:34px 0 12px}
+.sheet-page p,.sheet-page li{font-size:18px;font-weight:500;line-height:1.75}
+.sheet-page .lead{font-size:19px;margin:0 0 12px}
+.sheet-page ul,.sheet-page ol{padding-inline-start:22px;margin:0;display:grid;gap:8px}
+.sheet-page li b{font-weight:700}
+.steps li::marker{color:var(--accent-word);font-weight:800}
+.sheet-page .dream{margin:18px 0 0;padding:14px 18px;border-inline-start:4px solid #b8925a;background:rgb(184 146 90/.1);font-weight:700}
+.cta-box{margin-top:36px;padding:22px 24px;border-radius:6px;background:rgb(29 36 34/.05);border:1px solid var(--line)}
+.cta-box p{margin:0 0 12px}.cta-box p:last-child{margin:0;display:flex;gap:12px;flex-wrap:wrap}
+.gallery{margin-top:44px}
+.gallery h2{font-size:clamp(26px,3vw,34px);margin-bottom:16px;text-shadow:0 0 12px rgb(224 217 205/.9)}
+.gallery .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.gallery figure{margin:0;padding:8px 8px 0;background:#f6f1e8;border-radius:4px;box-shadow:0 14px 24px -14px rgb(40 30 20/.55)}
+.gallery img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.gallery figcaption{font-size:15px;font-weight:500;padding:8px 2px 10px}
+.more{margin-top:40px;display:flex;flex-wrap:wrap;gap:10px}
+.more a{padding:10px 16px;border-radius:999px;background:rgb(250 247 241/.92);border:1px solid var(--line);color:var(--ink);font-weight:600;text-decoration:none}
+.more a[aria-current]{background:var(--ink);color:#fff}
+.page-foot{padding:28px 0 100px;border-top:1px solid var(--line);background:rgb(250 247 241/.85);font-size:16px;font-weight:500}
+.page-foot p{margin:0 0 6px}.page-foot a{color:var(--ink)}
+@media (max-width:700px){.sheet-page{padding:28px 20px 24px}.sheet-page p,.sheet-page li{font-size:17px}.gallery .grid{grid-template-columns:1fr 1fr;gap:10px}}
+.cta-box p:has(.btn){display:flex;gap:12px;flex-wrap:wrap}
+/* שורה קטנה מתחת לכפתורים (ספריות: "הצעת מחיר תוך 24 שעות") */
+.cta-box p.note{display:block;margin:10px 0 0;font-size:.85rem;opacity:.75}
+/* css/landing.css */
+/* עמוד מכירה (ספריות): תמונה גדולה בראש, הבטחה אחת, וואטסאפ בכל מקום. נבנה ב-tools/seo/build_pages.py (landing).
+   אותם טוקנים כמו בשאר האתר: קיר האבן, ירוק-פחם, פליז מוברש. */
+.lp{padding-top:var(--nav)}
+.lp h2{font-size:clamp(28px,4vw,46px);font-weight:900;margin:0 0 22px}
+.lp section{max-width:1180px;margin:0 auto;padding:72px var(--gutter)}
+
+/* ראש העמוד: התמונה ממלאת, והטקסט על שכבה כהה */
+.lp-hero{position:relative;max-width:none!important;padding:0!important;min-height:min(86svh,820px);display:grid;align-items:end;overflow:hidden;color:#fff}
+.lp-hero-img,.lp-hero-img picture,.lp-hero-img img{position:absolute;inset:0;width:100%;height:100%}
+.lp-hero-img img{object-fit:cover;object-position:50% 35%}
+.lp-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(var(--shade)/.05) 25%,rgb(var(--shade)/.55) 60%,rgb(var(--shade)/.9))}
+.lp-hero-text{position:relative;z-index:1;max-width:1180px;width:100%;margin:0 auto;padding:0 var(--gutter) clamp(36px,7vw,80px)}
+.lp-kicker{display:inline-block;margin:0 0 14px;padding:6px 14px;border-radius:999px;background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.35);font-size:15px;font-weight:600;backdrop-filter:blur(4px)}
+.lp-hero h1{font-size:clamp(44px,8vw,96px);color:#fff;text-shadow:0 2px 24px rgb(0 0 0/.35);max-width:12ch}
+.lp-sub{font-size:clamp(18px,2.2vw,23px);font-weight:500;line-height:1.55;max-width:34ch;margin:18px 0 26px;text-shadow:0 1px 12px rgb(0 0 0/.4)}
+.lp-actions{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.lp-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lp-est.btn{height:60px;padding:0 24px;font-size:17px;background:rgb(255 255 255/.92);color:#141a18;border:0}
+.lp-final .lp-btns{justify-content:center}
+.lp-wa.btn{height:60px;padding:0 30px;font-size:18px}
+.lp-note{margin:4px 0 0;font-size:15px;font-weight:500;line-height:1.55;max-width:36em;opacity:.95;text-wrap:pretty}
+.lp-note b{font-weight:800}
+
+/* משפט אחד בקול של הסדנה, מתחת לתמונה (במקום פס של ארבע משבצות) */
+.lp-word{padding-top:clamp(40px,6vw,72px)!important;padding-bottom:0!important}
+.lp-word p{margin:0;max-width:27em;font-size:clamp(21px,2.5vw,31px);font-weight:700;line-height:1.5;text-wrap:pretty}
+.lp-word p.lp-word-mats{margin-top:18px;max-width:62ch;font-size:17px;font-weight:500;line-height:1.75;color:var(--muted)}
+.lp-word-mats b{font-weight:800;color:var(--ink,inherit)}
+
+/* "אין לה תאומה": טקסט מול שתי תמונות */
+.lp-unique{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,64px);align-items:center}
+.lp-unique-text p{font-size:19px;font-weight:500;line-height:1.75;margin:0 0 14px}
+.lp-pair{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:end}
+.lp-pair img{width:100%;height:auto;border-radius:8px;box-shadow:0 22px 40px -24px rgb(40 30 15/.6);display:block}
+.lp-pair picture:last-child img{aspect-ratio:3/4;object-fit:cover}
+
+/* סרטון קצר (אופציונלי): טקסט מול סרטון לאורך */
+.lp-video{display:grid;grid-template-columns:1fr auto;gap:clamp(28px,5vw,64px);align-items:center}
+.lp-video-text p{font-size:19px;font-weight:500;line-height:1.75;margin:0 0 14px;max-width:46ch}
+.lp-video video{width:min(340px,80vw);aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#141a18;display:block;box-shadow:0 22px 40px -24px rgb(40 30 15/.6)}
+
+/* סוגי הספריות */
+.lp-kinds{padding-top:24px!important}
+.lp-kind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.lp-kind{background:rgb(250 247 241/.95);border-radius:8px;overflow:hidden;box-shadow:0 18px 34px -24px rgb(40 30 15/.55)}
+.lp-kind img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.lp-kind h3{font-size:21px;font-weight:800;margin:16px 18px 6px}
+.lp-kind p{margin:0 18px 20px;font-size:16px;font-weight:500;line-height:1.6;color:var(--muted)}
+
+/* הגלריה */
+.lp-shots{columns:3 260px;column-gap:14px}
+.lp-shot{display:block;break-inside:avoid;margin:0 0 14px;position:relative;border-radius:8px;overflow:hidden;color:#fff;text-decoration:none;box-shadow:0 16px 30px -22px rgb(40 30 15/.6)}
+.lp-shot img{width:100%;height:auto;display:block;transition:transform .5s var(--ease)}
+.lp-shot span{position:absolute;inset:auto 0 0;padding:28px 14px 12px;font-size:15px;font-weight:600;background:linear-gradient(transparent,rgb(var(--shade)/.85))}
+@media (hover:hover){.lp-shot:hover img{transform:scale(1.03)}}
+
+/* איך זה עובד */
+.lp-how{text-align:center}
+.lp-steps{list-style:none;counter-reset:s;margin:0 auto 28px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:980px}
+.lp-steps li{counter-increment:s;padding:28px 22px;border-radius:8px;background:rgb(250 247 241/.95);display:grid;gap:6px;box-shadow:0 18px 34px -26px rgb(40 30 15/.5)}
+.lp-steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;margin:0 auto 6px;border-radius:50%;background:var(--brass);color:var(--brass-ink);font-weight:900;font-size:20px}
+.lp-steps b{font-size:20px;font-weight:800}
+.lp-steps span{font-size:16px;font-weight:500;color:var(--muted)}
+
+/* סיום */
+.lp-final{max-width:none!important;margin-top:24px!important;background:rgb(var(--shade));color:#fff;text-align:center}
+.lp-final h2{color:#fff}
+.lp-final > p{font-size:19px;margin:0 auto 24px;max-width:40ch;opacity:.9}
+.lp-final .lp-actions{align-items:center}
+.lp-phone{margin:18px 0 0;font-size:16px;opacity:.85}.lp-phone a{color:#e2c48c}
+
+/* "חזרו אליי": שם וטלפון */
+.lp-callband{padding-top:36px!important;padding-bottom:12px!important}
+.lp-call{max-width:720px;margin:0 auto;padding:22px 24px;border-radius:10px;background:rgb(250 247 241/.95);box-shadow:0 18px 34px -26px rgb(40 30 15/.5);text-align:center}
+.lp-final .lp-call{margin-top:26px;color:var(--ink)}
+.lp-call-h{margin:0 0 12px;font-size:19px;font-weight:800}
+.lp-call-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.lp-call-row input{flex:1 1 170px;min-width:0;height:52px;padding:0 14px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:17px;background:#fff;color:var(--ink)}
+.lp-call-row .btn{height:52px;padding:0 26px;font-size:17px}
+.lp-call-msg{margin:8px 0 0;min-height:1.2em;font-size:15px;font-weight:600;color:#8a2c1c}
+.lp-call-fine{margin:4px 0 0;font-size:13px;color:var(--muted)}.lp-call-fine a{color:inherit;text-decoration:underline}
+.lp-call-done{margin:0;font-size:19px;font-weight:800;color:#2f5d3a}
+
+.lp-more{max-width:1180px;margin:0 auto;padding:40px var(--gutter) 0}
+
+/* וואטסאפ צמוד לתחתית בטלפון */
+.lp-sticky{display:none}
+@media (max-width:820px){
+  .lp section{padding:52px var(--gutter)}
+  .lp-unique{grid-template-columns:1fr}
+  .lp-hero .lp-note{padding-inline-end:58px}.lp-video{grid-template-columns:1fr;justify-items:center}.lp-video-text{justify-self:stretch}
+  .lp-kind-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .lp-kind h3{font-size:18px;margin:12px 12px 4px}.lp-kind p{margin:0 12px 14px;font-size:14px}
+  .lp-shots{columns:2;column-gap:10px}.lp-shot{margin-bottom:10px}.lp-shot span{font-size:13px;padding:22px 10px 8px}
+  .lp-steps{grid-template-columns:1fr}
+  /* אייקון וואטסאפ קטן וצף, בצד ימין (כפתור הנגישות בצד שמאל). מופיע אחרי שהכפתור שבראש העמוד יצא מהמסך */
+  .lp-sticky{display:grid;place-items:center;position:fixed;bottom:14px;right:14px;z-index:40;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 8px 20px -8px rgb(0 0 0/.55);opacity:0;transform:scale(.9);pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease)}
+  .lp-sticky.show{opacity:1;transform:none;pointer-events:auto}
+  .lp-sticky:active{transform:scale(.95)}
+}
+
+/* הסבר לכוכבית של "הצעת מחיר תוך 24 שעות", באותיות קטנות בתחתית הדף */
+.page-foot .foot-fine{font-size:12px;line-height:1.6;opacity:.75;margin-top:14px}
