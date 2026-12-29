@@ -1,8 +1,8 @@
 /* שולחן העבודה: דף השרטוט (הטופס) וכרטיס ההדמיה. הטוקנים מתהפכים לנייר בתוך .sheet. */
 /* שולחן העבודה במבט מלמעלה: צילום של שולחן עבודה מאלון ישן (כמו בסדנה) עם כלים בשוליים (img/bench, נוצר ב-Higgsfield), ועליו דף השרטוט.
    בטלפון אותה תמונה מסובבת (לוחות לאורך), כי הסקשן גבוה וצר. הכהיה עדינה למעלה, והטקסט שעל העץ בהיר (הטוקנים מתהפכים כאן, ובתוך .sheet חוזרים לנייר) */
-.bench{--wash:linear-gradient(rgb(20 12 6/.68),rgb(20 12 6/.3) 380px,rgb(20 12 6/.14));--ink:#f7f1e7;--muted:#ece2d3;color:var(--ink);padding:112px 0 120px;background:var(--wash),url("../img/bench/workbench-wide.jpg") center top/cover;background:var(--wash),image-set(url("../img/bench/workbench-wide.webp") type("image/webp"),url("../img/bench/workbench-wide.jpg") type("image/jpeg")) center top/cover}
-@media (max-width:820px){.bench{background:var(--wash),url("../img/bench/workbench-tall.jpg") center top/cover;background:var(--wash),image-set(url("../img/bench/workbench-tall.webp") type("image/webp"),url("../img/bench/workbench-tall.jpg") type("image/jpeg")) center top/cover}}
+.bench{--wash:linear-gradient(rgb(20 12 6/.68),rgb(20 12 6/.3) 380px,rgb(20 12 6/.14));--ink:#f7f1e7;--muted:#ece2d3;color:var(--ink);padding:112px 0 120px;background:var(--wash),url("../img/bench/workbench-wide.jpg") center top/cover;background:var(--wash),image-set(url("../img/bench/workbench-wide.avif") type("image/avif"),url("../img/bench/workbench-wide.webp") type("image/webp"),url("../img/bench/workbench-wide.jpg") type("image/jpeg")) center top/cover}
+@media (max-width:820px){.bench{background:var(--wash),url("../img/bench/workbench-tall.jpg") center top/cover;background:var(--wash),image-set(url("../img/bench/workbench-tall.avif") type("image/avif"),url("../img/bench/workbench-tall.webp") type("image/webp"),url("../img/bench/workbench-tall.jpg") type("image/jpeg")) center top/cover}}
 .bench-head h2,.bench-head .sub,.model-cap{text-shadow:0 2px 14px rgb(0 0 0/.75),0 1px 2px rgb(0 0 0/.6)}
 .bench-head .sub{font-weight:400}.bench-head a{color:#f3d9a6}
 .bench-head{margin-bottom:44px}

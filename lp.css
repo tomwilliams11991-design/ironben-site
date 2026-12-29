@@ -1,0 +1,11 @@
+/* IRON BEN: גיליון הסגנון של עמודי המכירה (ספריות, מדרגות, שערים, פרגולות, רהיטים, עסקים).
+   רק מה שהעמודים האלה צריכים, בלי הסגנון של דף הבית (שער, מגירות, שולחן העבודה), כדי שייטענו מהר בטלפון.
+   בהעלאה לאוויר tools/deploy/bundle-css.mjs מאחד את כל הקבצים האלה לקובץ אחד. */
+@import url("fonts.css");
+@import url("css/tokens.css");
+@import url("css/base.css");
+@import url("css/header.css");
+@import url("css/a11y.css");
+@import url("css/motion.css");
+@import url("css/page.css");
+@import url("css/landing.css");

@@ -14,7 +14,7 @@
   }
   apply();
   var wrap = document.createElement("div"); wrap.className = "a11y";
-  wrap.innerHTML = '<button type="button" class="a11y-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11yPanel" aria-label="תפריט נגישות"><img src="brand/a11y-metal-64.png" srcset="brand/a11y-metal-64.png 1x, brand/a11y-metal-128.png 2x, brand/a11y-metal-192.png 3x" width="56" height="56" alt=""></button>' +
+  wrap.innerHTML = '<button type="button" class="a11y-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11yPanel" aria-label="תפריט נגישות"><img src="brand/a11y-metal-64.webp" srcset="brand/a11y-metal-64.webp 1x, brand/a11y-metal-128.webp 2x, brand/a11y-metal-192.webp 3x" width="56" height="56" alt=""></button>' +
     '<div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="הגדרות נגישות" hidden><div class="a11y-head"><b>נגישות</b><button type="button" class="a11y-close" aria-label="סגירה">✕</button></div><div class="a11y-opts">' +
     OPTS.map(function (o) { return '<button type="button" data-k="' + o[0] + '" aria-pressed="' + (!!state[o[0]]) + '">' + o[1] + "</button>"; }).join("") +
     '</div><div class="a11y-foot"><button type="button" class="a11y-reset">איפוס</button><a href="accessibility.html">הצהרת נגישות</a></div></div>';

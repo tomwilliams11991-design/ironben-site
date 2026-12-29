@@ -31,7 +31,7 @@ function initContactLinks() {
 }
 
 /** סמלי הרשתות: דיסקית ברזל עם טבעת פליז וסמל פליז, כמו כפתור הוואטסאפ (site/brand/{ig,fb}-metal-*.png, tools/images/badge.py) */
-const badge = (n) => `<img src="brand/${n}-metal-64.png" srcset="brand/${n}-metal-64.png 1x, brand/${n}-metal-128.png 2x, brand/${n}-metal-192.png 3x" width="48" height="48" alt="" loading="lazy">`;
+const badge = (n) => `<img src="brand/${n}-metal-64.webp" srcset="brand/${n}-metal-64.webp 1x, brand/${n}-metal-128.webp 2x, brand/${n}-metal-192.webp 3x" width="48" height="48" alt="" loading="lazy">`;
 const ICONS = { instagram: badge("ig"), facebook: badge("fb") };
 
 /** שעות הסדנה: א'-ה' 8:00-17:00, ו' 8:00-13:00, לפי שעון ישראל. */

@@ -24,7 +24,7 @@ function drawerHTML(d) {
   const more = works.length - PHONE_FIRST;
   return `<section class="drawer" data-key="${d.key}">
     <h3 class="drawer-h"><button type="button" class="drawer-front" aria-expanded="false" aria-controls="dw-${d.key}">
-      <span class="plate"><b>${d.label}</b><small class="push">${works.length} עבודות · לחצו לפתיחה</small><small class="pushed">לחצו לסגירה</small></span><img class="pull" src="img/chest/pull-240.png" srcset="img/chest/pull-240.png 1x, img/chest/pull-480.png 2x" width="240" height="39" alt="" loading="lazy" decoding="async">
+      <span class="plate"><b>${d.label}</b><small class="push">${works.length} עבודות · לחצו לפתיחה</small><small class="pushed">לחצו לסגירה</small></span><img class="pull" src="img/chest/pull-240.webp" srcset="img/chest/pull-240.webp 1x, img/chest/pull-480.webp 2x" width="240" height="39" alt="" loading="lazy" decoding="async">
     </button></h3>
     <div class="drawer-box" id="dw-${d.key}" inert><div class="tray-wrap"><div class="tray">
       <ul class="shots">${works.map((w, i) => `<li${i >= PHONE_FIRST ? ' class="later"' : ""}><button type="button" class="shot" data-i="${i}" aria-label="הגדלה: ${w[1]}">${pic(w[0], w[1], i === 0 ? "(max-width:820px) 92vw, 460px" : "(max-width:820px) 46vw, 230px")}<span class="shot-cap">${w[1]}</span></button></li>`).join("")}</ul>
