@@ -1,6 +1,6 @@
 // ארון העבודות: שידת מגירות מעץ אגוז בתוך החדר. כל קטגוריה היא מגירה סגורה עם לוחית פליז (שם + "לחצו לפתיחה")
 // וידית פלדה מחושלת. החומרים הם צילומים (site/img/chest, tools/images/chest.py), לא ציור ב-CSS.
-// לחיצה פותחת את המגירה (ורק אותה) ובתוכה התמונות: העבודה הראשונה גדולה, השאר סביבה (בטלפון שתי עמודות ו"עוד").
+// לחיצה פותחת את המגירה (ורק אותה) ובתוכה התמונות (נכנסות לדף רק אז, fillDrawer): העבודה הראשונה גדולה, השאר סביבה (בטלפון שתי עמודות ו"עוד").
 // בסוף כל מגירה כפתור להמשך: הערכה ראשונית למוצר המתאים בשולחן העבודה, או וואטסאפ.
 // לחיצה על תמונה פותחת את הלייטבוקס. כשהשידה נכנסת למסך בפעם הראשונה, המגירה הראשונה "נפתחת קצת" וחוזרת, כרמז.
 import { $, $$, pic, track, still, scrollTo } from "./util.js";
@@ -27,7 +27,7 @@ function drawerHTML(d) {
       <span class="plate"><b>${d.label}</b><small class="push">${works.length} עבודות · לחצו לפתיחה</small><small class="pushed">לחצו לסגירה</small></span><img class="pull" src="img/chest/pull-240.webp" srcset="img/chest/pull-240.webp 1x, img/chest/pull-480.webp 2x" width="240" height="39" alt="" loading="lazy" decoding="async">
     </button></h3>
     <div class="drawer-box" id="dw-${d.key}" inert><div class="tray-wrap"><div class="tray">
-      <ul class="shots">${works.map((w, i) => `<li${i >= PHONE_FIRST ? ' class="later"' : ""}><button type="button" class="shot" data-i="${i}" aria-label="הגדלה: ${w[1]}">${pic(w[0], w[1], i === 0 ? "(max-width:820px) 92vw, 460px" : "(max-width:820px) 46vw, 230px")}<span class="shot-cap">${w[1]}</span></button></li>`).join("")}</ul>
+      <ul class="shots"></ul>
       ${more > 0 ? `<button type="button" class="tray-all">עוד ${more} עבודות</button>` : ""}
       <div class="tray-next"><span>אהבתם?</span>${next.product
         ? `<a class="btn primary small" href="#bench" data-product="${next.product}">${next.label}</a>`
@@ -36,8 +36,17 @@ function drawerHTML(d) {
   </section>`;
 }
 
+/** התמונות של מגירה נכנסות לדף רק כשנוגעים בה או פותחים אותה (פעם אחת). למה: עם כל התמונות של כל המגירות
+ *  מראש, הטלפון הוריד כ-1.5 מ"ב של תמונות שרוב הגולשים לא רואים, ודף הבית נטען לאט (בדיקה 29.12.2026). */
+function fillDrawer(drawer) {
+  const list = $(".shots", drawer);
+  if (list.childElementCount) return;
+  list.innerHTML = worksOf(drawer.dataset.key).map((w, i) => `<li${i >= PHONE_FIRST ? ' class="later"' : ""}><button type="button" class="shot" data-i="${i}" aria-label="הגדלה: ${w[1]}">${pic(w[0], w[1], i === 0 ? "(max-width:820px) 92vw, 460px" : "(max-width:820px) 46vw, 230px")}<span class="shot-cap">${w[1]}</span></button></li>`).join("");
+}
+
 /** פותח מגירה אחת וסוגר את השאר. בטלפון, גולל כך שחזית המגירה בראש המסך. */
 function openDrawer(drawer, open) {
+  if (open) fillDrawer(drawer);
   $$(".drawer").forEach((d) => {
     const on = d === drawer && open;
     d.classList.toggle("open", on);
@@ -91,5 +100,9 @@ export function initWorks(lightbox) {
     track("work_open", { category: key });
     lightbox.open(worksOf(key), Number(shot.dataset.i), $("img", shot));
   });
+  // נגיעה או מעבר עכבר על חזית המגירה: התמונות מתחילות להיטען רגע לפני הלחיצה
+  const warm = (e) => { const front = e.target.closest?.(".drawer-front"); if (front) fillDrawer(front.closest(".drawer")); };
+  chest.addEventListener("pointerover", warm, { passive: true });
+  chest.addEventListener("focusin", warm);
   hintOnce(chest);
 }
